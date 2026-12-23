@@ -1,8 +1,9 @@
 <?php
 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TutorController;
-use App\Http\Controllers\BookingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,6 +21,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/tutor/requests', [BookingController::class, 'tutorRequests'])->name('tutor.requests');
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus'])->name('bookings.updateStatus');
+
+    // Admin Routes
+    Route::get('/admin/subjects', [AdminController::class, 'subjects'])->name('admin.subjects');
+    Route::post('/admin/subjects', [AdminController::class, 'storeSubject'])->name('admin.subjects.store');
+    Route::delete('/admin/subjects/{subject}', [AdminController::class, 'destroySubject'])->name('admin.subjects.destroy');
+    Route::get('/admin/tutors', [AdminController::class, 'tutors'])->name('admin.tutors');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

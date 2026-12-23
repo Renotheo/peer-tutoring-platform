@@ -26,6 +26,14 @@
                             {{ __('Permintaan Masuk') }}
                         </x-nav-link>
                     @endif
+                    @if (Auth::user()->role === 'admin')
+                        <x-nav-link :href="route('admin.subjects')" :active="request()->routeIs('admin.subjects')">
+                            {{ __('Kelola Matkul') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.tutors')" :active="request()->routeIs('admin.tutors')">
+                            {{ __('Daftar Tutor') }}
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -90,6 +98,14 @@
             @if (Auth::user()->role === 'tutor')
                 <x-responsive-nav-link :href="route('tutor.requests')" :active="request()->routeIs('tutor.requests')">
                     {{ __('Permintaan Masuk') }}
+                </x-responsive-nav-link>
+            @endif
+            @if (Auth::user()->role === 'admin')
+                <x-responsive-nav-link :href="route('admin.subjects')" :active="request()->routeIs('admin.subjects')">
+                    {{ __('Kelola Matkul') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.tutors')" :active="request()->routeIs('admin.tutors')">
+                    {{ __('Daftar Tutor') }}
                 </x-responsive-nav-link>
             @endif
         </div>
